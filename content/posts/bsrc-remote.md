@@ -1,20 +1,22 @@
 +++
 title = "Querying remote file systems with bsrc 0.4.x"
-date = 2026-02-27
+date    = 2026-02-27
+updated = 2026-12-25
 
 [extra]
 repo_view = true
 +++
 
-With [bsrc](https://github.com/massivebird/bsrc) 0.4.x, you can now search for files on other computers! So awesome!
+With [bsrc](https://github.com/massivebird/bsrc) 0.4.x, you can now search through archives stored on other computers! So awesome!
+
+For example, I often use my Linux comptuer to search through the massive game collection stored on my Windows PC:
 
 ```sh
-# e.g., searching for Pokemon games stored on my Windows PC, from
-# my Linux laptop
+# Providing remote credentials and Windows path
 $ bsrc --remote bird@192.168.1.130 "pokemon" /H:/game-archive
 ```
 
-You can even define _presets_ and query your favorite directories (local or remote) without typing paths or credentials.
+In addition to remote queries, you can now define _presets_ to quickly search your favorite archives, local or remote.
 
 ```toml
 # $HOME/.config/bsrc/presets.toml
@@ -25,23 +27,18 @@ path = "/H:/game-archive/"
 ```
 
 ```sh
-# Equivalent to the previous command
+# Equivalent to the previous command, and way faster!
 $ bsrc --preset remote_games "pokemon"
+$ bsrc -p remote_games "pokemon"
 ```
 
-The convenience of remote queries can't be understated. I love these two features, and I learned a lot developing them. I'll discuss my experience a bit, if you're interested.
+I love these two features, and I learned a lot developing them. Here's a little backstory if you're interested!
 
-## Lore drop
+## Motivation
 
-Windows being shitty and opaque inspired the remote query feature. What else is new?
+The remote query feature was inspired by Windows being shitty. I couldn't figure out how to resize my PC's Ubuntu WSL partition (it was like 30 GB, mostly unused), so I had to uninstall it to free up storage. I lost access to `bsrc` in the process. I wondered: could I somehow search my game collection from another computer?
 
-TLDR, I couldn't figure out how to resize my PC's Ubuntu WSL partition (it was like 30 GB, mostly unused), so I uninstalled it, which meant losing bsrc, but I still wanted to query my game collection.
-
-## Conceptualization
-
-A seven syllable word is a little overkill for describing my refusal to deal with user passwords. All I knew was that I wanted to defer authentication to some other program.
-
-I knew that programs like `sftp` are built on top of the SSH protocol, so I figured I could somehow leverage SSH's public-key authentication mechanisms to establish a remote connection _without_ dealing in passwords.
+I wanted to avoid the hastle of encrypting/storing passwords. I knew that programs like `sftp` are built on top of the SSH protocol, so I looked into leveraging SSH public-key authentication mechanisms to establish a remote connection, and while deferring the password security to another program!
 
 The problem was that, of course, I had no idea how to do that.
 
@@ -54,8 +51,8 @@ The problem was that, of course, I had no idea how to do that.
 
 ## Development
 
-I'll keep this brief! I first tried the [`remotefs-ssh`](https://crates.io/crates/remotefs-ssh) crate. I actually managed to make fully functional remote queries, but only with password authentication; I couldn't find support for public keys.
+I first tried the [`remotefs-ssh`](https://crates.io/crates/remotefs-ssh) Rust crate. I managed to make fully functional remote queries, but only with plaintext password authentication; I couldn't find support for public keys.
 
-I could have tried a different protocol or high level crate, but for some reason, I was determined to keep trying SSH. So I turned to the lower level [`ssh2`](https://crates.io/crates/ssh2) crate, on top of which `remotefs-ssh` is built. I was intimidated since I'm inexperienced with networking concepts, but `ssh2` has life-saving documentation with awesome code snippet examples that carried me through it.
+I could have tried a different protocol or high level crate, but for some reason, I was determined to keep trying SSH. So I turned to the lower-level [`ssh2`](https://crates.io/crates/ssh2) crate, which `remotefs-ssh` is based on. The networking lingo was intimidating, but `ssh2` has great docs with code examples that carried me through it.
 
-I finally achieved public key auth, and I didn't even lose much abstraction or convenience after switching dependencies (omitting the initial learning curve ^_^). I'm glad I survived the scary, low level mechanisms and learned some cool networking tech.
+With `ssh2`, I finally achieved public key auth, and I didn't even lose much abstraction after switching dependencies. I'm glad I survived the scary, low-level mechanisms and learned some cool networking tech.
