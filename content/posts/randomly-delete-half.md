@@ -7,6 +7,8 @@ updated = 2026-12-25
 repo_view = true
 +++
 
+# Overview
+
 The other day, I figured it would be cool to randomly delete half of all my computer files. So I wrote a program that helps me do that! It's called [thanos](https://github.com/massivebird/thanos), named after the [purple McDonalds mascot](https://en.wikipedia.org/wiki/Grimace_(character)) mentioned frequently in the Bible. I leave the fate of my `/boot/loader/` to Him.
 
 By default, `thanos` randomly selects 50% of your files and prints their absolute paths. You can pipe this output into another command to read/modify/delete the selected files.
