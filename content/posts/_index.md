@@ -1,6 +1,6 @@
 +++
 title = "Garrett's Posts"
-description = "My blog site."
+description = "Garrett's cool blog"
 sort_by = "date"
 template = "blog.html"
 page_template = "post.html"
