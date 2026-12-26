@@ -9,7 +9,7 @@ repo_view = true
 
 With [bsrc](https://github.com/massivebird/bsrc) 0.4.x, you can now search through archives stored on other computers! So awesome!
 
-For example, I often use my Linux comptuer to search through the massive game collection stored on my Windows PC:
+For example, I often use my Linux computer to search through the massive game collection stored on my Windows PC:
 
 ```sh
 # Providing remote credentials and Windows path
@@ -38,7 +38,7 @@ I love these two features, and I learned a lot developing them. Here's a little 
 
 The remote query feature was inspired by Windows being shitty. I couldn't figure out how to resize my PC's Ubuntu WSL partition (it was like 30 GB, mostly unused), so I had to uninstall it to free up storage. I lost access to `bsrc` in the process. I wondered: could I somehow search my game collection from another computer?
 
-I wanted to avoid the hastle of encrypting/storing passwords. I knew that programs like `sftp` are built on top of the SSH protocol, so I looked into leveraging SSH public-key authentication mechanisms to establish a remote connection, and while deferring the password security to another program!
+I wanted to avoid the hassle of encrypting/storing passwords. I knew that programs like `sftp` are built on top of the SSH protocol, so I looked into leveraging SSH public-key authentication mechanisms to establish a remote connection, and while deferring the password security to another program!
 
 The problem was that, of course, I had no idea how to do that.
 
