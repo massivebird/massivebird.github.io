@@ -24,4 +24,4 @@ recent_more_text = "more »"
 date_format = "%b %-d, %Y"
 +++
 
-I wish I could kickflip
+Been writing organic code for a while
